@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semana en Orden — planificadores imprimibles</title>
+  <meta name="description" content="Tres plantillas A4 en español para organizar tu semana, las compras y los gastos. Imprimí y completá a mano.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1c3d36;
+      --ink-soft: #3d5c55;
+      --paper: #f6f1e8;
+      --card: #fffdf8;
+      --line: #d7e0dc;
+      --accent: #2b6b5a;
+      --accent-dark: #1f4f43;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Source Sans 3", "Segoe UI", sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+    header, main, footer { width: min(720px, calc(100% - 2rem)); margin-inline: auto; }
+    header { padding: 2.4rem 0 1.2rem; }
+    .eyebrow {
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 .6rem;
+    }
+    h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 700; line-height: 1.15; margin: 0; }
+    h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); }
+    h2 { font-size: 1.6rem; margin-bottom: .6rem; }
+    p { color: var(--ink-soft); }
+    .lead { font-size: 1.15rem; max-width: 38rem; }
+    .price {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem;
+      margin: 1.4rem 0 1.6rem;
+    }
+    .price strong {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 2.2rem;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .price span { color: var(--ink-soft); }
+    .actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+    a.btn, button.btn {
+      appearance: none; border: 0; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: .85rem 1.15rem; border-radius: 999px; font: inherit; font-weight: 700;
+    }
+    a.btn-primary, button.btn-primary { background: var(--accent); color: #fff; }
+    a.btn-primary:hover, button.btn-primary:hover { background: var(--accent-dark); }
+    a.btn-ghost { background: transparent; color: var(--accent-dark); border: 1.5px solid var(--accent); }
+    section { padding: 1.6rem 0; }
+    .cards { display: grid; gap: 1rem; }
+    @media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr 1fr; } }
+    article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.1rem 1.15rem 1.2rem;
+    }
+    article h3 { font-size: 1.15rem; margin-bottom: .35rem; }
+    article p { margin: 0; font-size: .98rem; }
+    .preview {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1rem;
+      max-width: 420px;
+    }
+    .preview img {
+      width: 100%; height: auto; border-radius: 12px;
+      border: 1px solid var(--line); background: #fff; display: block;
+    }
+    ol.pasos { padding-left: 1.2rem; }
+    ol.pasos li { margin: .55rem 0; }
+    .alias-box {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .7rem;
+      background: var(--card); border: 1px dashed var(--accent);
+      border-radius: 16px; padding: .9rem 1rem; margin: 1rem 0;
+    }
+    .alias {
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 1.2rem; font-weight: 700; color: var(--ink);
+      letter-spacing: .01em;
+    }
+    .note { font-size: .95rem; }
+    .aviso {
+      background: #fff6e8;
+      border: 1px solid #edd7a8;
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      color: var(--ink);
+    }
+    footer { padding: 2rem 0 3rem; font-size: .92rem; color: var(--ink-soft); }
+    footer p { margin: .3rem 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Pack imprimible en español</p>
+    <h1>Semana en Orden</h1>
+    <p class="lead">Tres plantillas A4 para anotar tu semana, las compras y los gastos. La semana empieza el lunes. Imprimí, completá a mano y reutilizalas todas las semanas.</p>
+    <div class="price">
+      <strong>$ 3.300</strong>
+      <span>aprox. US$ 2 · pago por transferencia</span>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="#comprar">Quiero el pack</a>
+      <a class="btn btn-ghost" href="Semana-en-Orden-muestra-gratis.pdf">Bajá la muestra gratis</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="incluye">
+      <h2>Qué incluye</h2>
+      <div class="cards">
+        <article>
+          <h3>Agenda semanal</h3>
+          <p>De lunes a domingo, con tres prioridades, un espacio para la próxima semana y una nota para lo que quieras recordar.</p>
+        </article>
+        <article>
+          <h3>Lista de compras</h3>
+          <p>Frutas y verduras, almacén, lácteos, carnes, limpieza y pendientes, con presupuesto y casilleros para ir tachando.</p>
+        </article>
+        <article>
+          <h3>Control de gastos</h3>
+          <p>14 renglones para anotar cada gasto, el total de la semana y el saldo que te queda, más un espacio para ajustar la que viene.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="muestra">
+      <h2>Muestra gratis</h2>
+      <p>La agenda semanal completa, lista para imprimir, sin marcas de agua. El pack pago suma la lista de compras y el control de gastos.</p>
+      <div class="preview">
+        <img src="Semana-en-Orden-muestra-gratis.png" width="708" height="1000" alt="Vista previa de la agenda semanal de Semana en Orden, de lunes a domingo, para imprimir en A4.">
+      </div>
+      <p><a href="Semana-en-Orden-muestra-gratis.pdf">Descargá la muestra en PDF</a></p>
+    </section>
+
+    <section id="comprar">
+      <h2>Cómo comprar el pack</h2>
+      <ol class="pasos">
+        <li>Transferí <strong>$ 3.300</strong> al alias de Mercado Pago que aparece abajo. Si podés, poné «Semana en Orden» en el concepto.</li>
+        <li>Dejá un correo o un número de WhatsApp, el que prefieras, para recibir el PDF de tres páginas.</li>
+        <li>Mandá el comprobante de la transferencia y ese contacto. Cuando se confirma el pago, te enviamos el archivo a ese mail o a ese WhatsApp.</li>
+      </ol>
+      <div class="alias-box">
+        <span>Alias:</span>
+        <span class="alias" id="alias">caste.plata.mp</span>
+        <button class="btn btn-primary" type="button" id="copiar">Copiar alias</button>
+      </div>
+      <p class="note">Copiá el alias tal cual está escrito: caste.plata.mp (sin punto al final). Antes de transferir, confirmá en tu app de Mercado Pago que el destinatario sea el correcto.</p>
+      <p class="aviso" id="aviso-contacto"><strong>Cómo avisarnos:</strong> mandá el comprobante y tu mail o WhatsApp a <a href="mailto:8j1kqdkw+semanaenorden@mail.grokbot.com?subject=Pedido%20Semana%20en%20Orden&body=Adjunto%20el%20comprobante.%0AQuiero%20recibir%20el%20PDF%20en%20(mail%20o%20WhatsApp)%3A%20">8j1kqdkw+semanaenorden@mail.grokbot.com</a>. Es el buzón de la asistente que gestiona los pedidos. Cuando se confirma el pago, te mandamos el PDF a ese contacto.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Semana en Orden · plantillas para uso personal, para completar a mano. Imprimí en A4 al 100%.</p>
+    <p>El precio de $ 3.300 es el equivalente redondeado de unos US$ 2, según el dólar MEP venta de $ 1.661,90 del 28 de noviembre de 2026.</p>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('copiar');
+    const alias = document.getElementById('alias').textContent;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(alias);
+        btn.textContent = 'Listo, copiado';
+      } catch (err) {
+        btn.textContent = 'Seleccionalo y copiá';
+      }
+      setTimeout(() => { btn.textContent = 'Copiar alias'; }, 2000);
+    });
+  </script>
+</body>
+</html>
