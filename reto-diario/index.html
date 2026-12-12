@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reto Diario</title>
+  <meta name="description" content="Un reto chiquito cada día para cuidar tus hábitos. Racha, puntos y niveles, en tu dispositivo.">
+  <meta name="theme-color" content="#5b21b6">
+  <meta name="color-scheme" content="light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Reto Diario">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="app">
+    <header class="top">
+      <div>
+        <p class="brand">Reto Diario</p>
+        <p class="date" id="fecha"></p>
+      </div>
+      <p class="level-pill"><span id="pill-emoji" aria-hidden="true">🌱</span> <span id="pill-nivel">Semilla</span></p>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+      <noscript>
+        <p class="banner is-warn">Reto Diario necesita JavaScript para guardar tus hábitos en este dispositivo.</p>
+      </noscript>
+
+      <section id="view-inicio" data-view="inicio" aria-labelledby="titulo-inicio">
+        <h1 id="titulo-inicio" tabindex="-1">Tu día</h1>
+
+        <article class="card streak-card" id="streak-card">
+          <div>
+            <p class="stat-label">Racha</p>
+            <p class="stat-num" id="racha-num">0</p>
+            <p class="stat-sub" id="racha-sub">Sin racha activa</p>
+            <p class="stat-foot" id="mejor-inline">Mejor racha: 0 días</p>
+          </div>
+          <p class="streak-emoji" id="racha-emoji" aria-hidden="true">🌱</p>
+        </article>
+
+        <div class="stats">
+          <article class="card level-card">
+            <p class="stat-label">Nivel</p>
+            <p class="stat-name"><span id="nivel-emoji" aria-hidden="true">🌱</span> <span id="nivel-nombre">Semilla</span></p>
+          </article>
+          <article class="card points-card">
+            <p class="stat-label">Puntos</p>
+            <p class="stat-num small" id="puntos-num">0</p>
+            <p class="stat-foot" id="puntos-hoy">Hoy todavía no suma</p>
+          </article>
+        </div>
+
+        <article class="card progress-card">
+          <p class="stat-label" id="progreso-etiqueta">Semilla → Brote</p>
+          <div id="progreso" class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="progreso-texto">
+            <span id="progreso-fill"></span>
+          </div>
+          <p id="progreso-texto">Te faltan 40 puntos para Brote.</p>
+        </article>
+
+        <p class="banner is-neutral" id="banner-hoy">Elegí un par de hábitos y marcá el primero.</p>
+        <button type="button" class="cta" id="cta-hoy">Hacé el reto de hoy</button>
+
+        <details class="rules">
+          <summary>Cómo se suman los puntos</summary>
+          <p>Cada hábito que marcás suma 10 puntos. Si ese día sigue una racha de 2 o más, sumás 5 puntos por cada día de la racha, hasta 7 días.</p>
+          <p>Si salteás un día, la racha actual vuelve a cero. La mejor queda guardada. Guardar el mismo día otra vez actualiza los puntos: no se duplican.</p>
+          <ul id="niveles"></ul>
+        </details>
+      </section>
+
+      <section id="view-hoy" data-view="hoy" hidden aria-labelledby="titulo-hoy">
+        <h1 id="titulo-hoy" tabindex="-1">El reto de hoy</h1>
+        <p class="lede">Marcá lo que hiciste y guardá. Si lo tocás de nuevo, se actualiza: no suma dos veces.</p>
+
+        <div id="feedback" class="feedback" hidden>
+          <p class="feedback-title" id="feedback-title" tabindex="-1"></p>
+          <p class="feedback-text" id="feedback-text"></p>
+          <button type="button" class="btn" id="btn-ver-racha" hidden>Ver la racha</button>
+        </div>
+
+        <fieldset class="card habit-card">
+          <legend>Tus hábitos</legend>
+          <div id="lista" class="habit-list"></div>
+        </fieldset>
+
+        <p class="preview" id="preview"></p>
+        <button type="button" class="cta" id="btn-guardar">Guardá el día</button>
+
+        <section class="card" id="bloque-sugeridos" aria-labelledby="sug-title">
+          <h2 id="sug-title">Sugeridos</h2>
+          <div id="sugeridos" class="chips"></div>
+        </section>
+
+        <form id="form-habito" class="card add-card" action="#">
+          <label for="nuevo-habito">Inventá uno</label>
+          <div class="add-row">
+            <input id="nuevo-habito" name="habito" maxlength="40" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="Por ejemplo: meditar 5 minutos">
+            <button type="submit" class="btn">Sumar</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="view-racha" data-view="racha" hidden aria-labelledby="titulo-racha">
+        <h1 id="titulo-racha" tabindex="-1">Tu racha</h1>
+
+        <article class="card racha-hero" id="racha-hero">
+          <p class="stat-num" id="racha-grande">0</p>
+          <p class="stat-sub" id="racha-grande-label">Sin racha activa</p>
+          <p class="stat-foot" id="mejor-grande">Mejor racha: 0 días</p>
+          <p class="stat-foot" id="cumplidos">Días cumplidos: 0</p>
+        </article>
+
+        <article class="card">
+          <div class="month-bar">
+            <button type="button" class="icon-btn" id="mes-prev" aria-label="Mes anterior">‹</button>
+            <h2 id="mes-label">Calendario</h2>
+            <button type="button" class="icon-btn" id="mes-next" aria-label="Mes siguiente">›</button>
+          </div>
+          <div id="calendario" class="cal"></div>
+          <p id="mes-resumen" class="mes-resumen"></p>
+          <ul class="legend">
+            <li><span class="swatch is-done" aria-hidden="true">✓</span> Hecho</li>
+            <li><span class="swatch is-miss" aria-hidden="true">–</span> Salteado</li>
+            <li><span class="swatch is-pending" aria-hidden="true">•</span> Hoy, pendiente</li>
+          </ul>
+        </article>
+
+        <button type="button" class="btn danger-quiet" id="btn-borrar">Borrar mis datos</button>
+      </section>
+    </main>
+
+    <p class="prototype">Prototipo. Tus datos quedan solo en este dispositivo.</p>
+  </div>
+
+  <nav class="nav" aria-label="Secciones">
+    <button type="button" class="nav-btn" data-view="inicio">
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="hoy">
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.2 11 15.2 16.2 9.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Hoy</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="racha">
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M12 2.8s1.8 2.7 1.8 4.6c1.3-.9 2.2-2.4 2.2-2.4 1.7 2 2.8 4.1 2.8 6.6a6.8 6.8 0 1 1-13.6 0c0-2 1-3.7 2.3-5C8 8.4 8.8 10.2 8.8 10.2 8.8 7.8 10.2 5.4 12 2.8z"/></svg>
+      <span>Racha</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <dialog id="dialogo-borrar" aria-labelledby="dialogo-titulo">
+    <h2 id="dialogo-titulo">¿Borrar todo?</h2>
+    <p>Se van tus hábitos, los puntos y la racha de este dispositivo. No se puede deshacer.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="cancelar-borrar">Cancelar</button>
+      <button type="button" class="btn danger" id="confirmar-borrar">Sí, borrar</button>
+    </div>
+  </dialog>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
